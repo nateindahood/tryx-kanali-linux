@@ -1,5 +1,15 @@
 # tryx-kanali-linux
 
+> ### 🤖 Built with AI, by a person with a real problem
+> I'm not a programmer. I built this project mostly with AI coding tools (mainly Anthropic's
+> Claude) because **TRYX's KANALI software for my cooler wouldn't work on Linux**. It isn't "AI slop": it exists because I ran into
+> this problem myself and wanted it fixed.
+>
+> I'm releasing it for free under the [MIT License](LICENSE) to give back to the community, in
+> case it helps others who run into the same problem. Contributions from both humans and AI are
+> welcome. Because most of the code was written with AI, please keep that in mind when you
+> use it, review it, or report a problem.
+
 Run **TRYX KANALI**, the Windows-only control software for TRYX AIO coolers with built-in
 screens (e.g. the **Panorama 360** with its 6.5" AMOLED), on **Linux** with Wine, and let it
 actually reach the cooler. You can then manage the screen and upload custom animations from Linux.
