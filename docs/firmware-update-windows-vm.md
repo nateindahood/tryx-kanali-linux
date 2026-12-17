@@ -5,9 +5,10 @@ Needed if your cooler is still on the **old Android firmware** (`lsusb` shows
 management after a one-time migration to TRYX's new Linux-based firmware, and that flash has to run
 on Windows. If you have a Windows PC available, just use that. Otherwise, use a VM as below.
 
-> **Risk:** this flashes firmware. The steps below are what worked after two failed attempts.
-> Both failures were recoverable (see [Recovery](#recovery-cooler-stuck-or-gone-from-usb)),
-> but follow the guide exactly anyway.
+> **Risk:** this flashes firmware. Do this at your own risk. Bricking is a very real possibility.
+
+> The steps below are what worked after two failed attempts.
+> Both failures were recoverable for me (see [Recovery](#recovery-cooler-stuck-or-gone-from-usb)). But please keep in mind that this may not be the case for everyone else who tries this. If you proceed, you are doing this at your own risk.
 
 ## Why a naive VM setup fails
 
