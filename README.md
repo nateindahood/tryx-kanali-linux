@@ -23,8 +23,9 @@ update checks) fail. This project works out why and fixes all three with a singl
 
 > **Prefer no Wine at all?** [frostframe](https://github.com/nateindahood/frostframe) is a
 > native Linux command-line/GUI app that talks to the cooler screen directly: uploads, live
-> CPU/GPU readings, brightness and more. Use this project if you want KANALI's full interface,
-> or for the one-time firmware update.
+> CPU/GPU readings, brightness and more. Use this project if you want KANALI's full interface.
+> Either way, a cooler still on the old firmware needs its one-time update done in Windows
+> first (see below).
 
 ---
 
@@ -35,7 +36,7 @@ update checks) fail. This project works out why and fixes all three with a singl
    management for those; it only offers to migrate the firmware, and that flash can't be done
    from Wine. Run `./tryx-kanali doctor` to see which firmware you have.
    ([FAQ](#kanali-opens-but-theres-no-screen--panorama-section),
-   [how to update from Linux with a VM](docs/firmware-update-windows-vm.md))
+   [how to run the update in a Windows VM on Linux](docs/firmware-update-windows-vm.md))
 2. **CPU/GPU temperatures come from Linux, not from KANALI's own sensor code.** KANALI's sensor
    library needs a Windows **kernel driver**, which Wine can't run. This project replaces that
    library with a small stand-in that feeds KANALI the readings Linux already has. CPU and GPU
@@ -114,6 +115,8 @@ Tested with **TRYX Panorama 360 ARGB** (`PANO`, USB `391a:1011`, firmware **v2.0
   channel, so it's expected to work. Reports welcome
 - ❌ CPU package power, per-core voltages (not available without root on Linux)
 - ✅ GIPHY downloads, TRYX online material library, app/firmware update checks (via the network fix)
+- ❌ Installing a firmware update: KANALI can see that one is available, but the update itself
+  has to run in Windows ([guide](docs/firmware-update-windows-vm.md))
 
 Other TRYX screen models (Panorama SE / WB, HOLO, ...) use the same middleware and very
 likely work the same way, but are **untested**. Reports welcome! Please include the output
@@ -182,6 +185,10 @@ If `lsusb` shows `2207:350a Rockchip ... USB download gadget`, or the kernel log
 been written at that point, and it's recoverable:
 **shut the PC down and switch the PSU off (or unplug it) for ~15 seconds.** A normal reboot
 isn't enough, because the motherboard keeps USB powered. The cooler comes back on its previous firmware.
+
+If it's **still** stuck in the loader after a full power-off, the flash was interrupted while
+writing. The loader is still there, so run the update again in Windows (see the
+[firmware update guide](docs/firmware-update-windows-vm.md#recovery-cooler-stuck-or-gone-from-usb)).
 
 ### GIPHY downloads failed / "request timed out" errors
 That was a Wine bug, fixed by this project. KANALI's background process makes its web requests
