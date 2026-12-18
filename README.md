@@ -11,6 +11,8 @@
 > especially tiling ones like Hyprland, may have trouble with KANALI's window. Its
 > [firmware update guide](docs/firmware-update-windows-vm.md) is useful either way: a cooler on
 > the old firmware needs that one-time update in Windows before **either** project works.
+>
+> Curious how this repo came about? Read [why this repo exists](docs/project-history.md).
 
 > ### 🤖 Built with AI, by a person with a real problem
 > I'm not a programmer. I built this project mostly with AI coding tools (mainly Anthropic's
@@ -24,7 +26,8 @@
 
 Run **TRYX KANALI**, the Windows-only control software for TRYX AIO coolers with built-in
 screens (e.g. the **Panorama 360** with its 6.5" AMOLED), on **Linux** with Wine, and let it
-actually reach the cooler. You can then manage the screen and upload custom animations from Linux.
+actually reach the cooler. You can then manage the screen's settings from Linux (uploading your own
+animations never worked for me this way; see [What works](#what-works)).
 
 Out of the box, KANALI installs and opens under Wine but never finds the cooler, can't read
 CPU/GPU temperatures, and all of its online features (GIPHY downloads, TRYX's online library,
@@ -117,8 +120,8 @@ Tested with **TRYX Panorama 360 ARGB** (`PANO`, USB `391a:1011`, firmware **v2.0
 - ✅ Settings changes reach the cooler
 - ✅ CPU temperature, load and clock; GPU temperature, load, clock and power
   (via the temperature bridge), shown in KANALI and on the cooler screen
-- ❔ Custom animation / media upload: not verified on Linux yet. It uses the same USB
-  channel, so it's expected to work. Reports welcome
+- ❌ Custom animation / media upload: I never got my own GIFs to show on the cooler through
+  KANALI under Wine. [frostframe](https://github.com/nateindahood/frostframe) handles uploads
 - ❌ CPU package power, per-core voltages (not available without root on Linux)
 - ✅ GIPHY downloads, TRYX online material library, app/firmware update checks (via the network fix)
 - ❌ Installing a firmware update: KANALI can see that one is available, but the update itself
@@ -206,8 +209,9 @@ up and then starts KANALI unchanged. To load it first, the one `"main"` line in
 `resources/tryxboot.json` and restored by `tryx-kanali uninstall`). `tryx-kanali run` re-applies
 it after KANALI updates. Details: [docs/how-it-works.md](docs/how-it-works.md#the-network-fix).
 
-You can also upload your own GIF/MP4/image: in the Panorama screen settings choose a
-customization mode and add a local file.
+KANALI also offers to upload your own GIF/MP4/image (in the Panorama screen settings, choose a
+customization mode and add a local file), but I never got that to show on the cooler under Wine.
+[frostframe](https://github.com/nateindahood/frostframe) does uploads natively.
 
 ### Do I need ADB? I read the cooler shows up in ADB.
 No. On the old Android firmware the screen exposes ADB (it's an Android board), but KANALI
