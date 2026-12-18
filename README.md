@@ -128,8 +128,7 @@ Tested with **TRYX Panorama 360 ARGB** (`PANO`, USB `391a:1011`, firmware **v2.0
   has to run in Windows ([guide](docs/firmware-update-windows-vm.md))
 
 Other TRYX screen models (Panorama SE / WB, HOLO, ...) use the same middleware and very
-likely work the same way, but are **untested**. Reports welcome! Please include the output
-of `tryx-kanali doctor`.
+likely work the same way, but are **untested**.
 
 ---
 
@@ -151,7 +150,7 @@ together with KANALI, and it stops by itself a minute after KANALI closes.
 |---|---|
 | CPU temperature, load, clock | ✅ |
 | GPU temperature, load, clock, power: NVIDIA | ✅ tested |
-| GPU temperature, load, clock, power: AMD (`amdgpu`) | ⚠️ implemented, untested. Reports welcome |
+| GPU temperature, load, clock, power: AMD (`amdgpu`) | ⚠️ implemented, untested |
 | Network up/down speed | ✅ |
 | CPU package power | ❌ needs root on Linux (RAPL) |
 | Intel integrated-GPU readings | ❌ not implemented |
