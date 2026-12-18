@@ -20,8 +20,7 @@
 > this problem myself and wanted it fixed.
 >
 > I'm releasing it for free under the [MIT License](LICENSE) to give back to the community, in
-> case it helps others who run into the same problem. Contributions from both humans and AI are
-> welcome. Because most of the code was written with AI, please keep that in mind when you
+> case it helps others who run into the same problem. Because most of the code was written with AI, please keep that in mind when you
 > use it, review it, or report a problem.
 
 Run **TRYX KANALI**, the Windows-only control software for TRYX AIO coolers with built-in
