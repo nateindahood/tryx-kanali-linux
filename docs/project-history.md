@@ -68,7 +68,10 @@ on, whether to get KANALI working properly or for a project of their own. In par
 
 - [how-it-works.md](how-it-works.md) documents how KANALI finds and talks to the cooler, which
   is useful even if you never run KANALI.
-- The [firmware update guide](firmware-update-windows-vm.md) is still the way to move a cooler
-  off the old Android firmware, which both this project and frostframe need.
+- The [firmware update guide](firmware-update-windows-vm.md) shows how I used a Windows VM to
+  move my cooler off the old Android firmware, a one-time update that both this project and
+  frostframe need.
+  Flashing firmware is risky, though, and TRYX's official method (a PC running Windows natively)
+  is the safest way to do it. Treat the VM guide as a fallback, at your own risk.
 
 Everything here is MIT licensed, so you're free to take it and make it your own.

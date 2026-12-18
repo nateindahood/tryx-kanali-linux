@@ -8,9 +8,12 @@
 >
 > This repo was my first attempt. I'm leaving it up for anyone who wants to check out running
 > KANALI itself under Wine. It has only been tested on Pop!_OS (GNOME); other desktops,
-> especially tiling ones like Hyprland, may have trouble with KANALI's window. Its
-> [firmware update guide](docs/firmware-update-windows-vm.md) is useful either way: a cooler on
-> the old firmware needs that one-time update in Windows before **either** project works.
+> especially tiling ones like Hyprland, may have trouble with KANALI's window. Either way, a
+> cooler on the old firmware needs a one-time firmware update in Windows before **either**
+> project works. Flashing firmware always carries a risk of bricking the cooler, so the safest
+> route is TRYX's official one: run the update with KANALI on a PC running Windows natively.
+> If that isn't an option, this repo's [VM guide](docs/firmware-update-windows-vm.md) is a
+> riskier fallback, at your own risk.
 >
 > Curious how this repo came about? Read [why this repo exists](docs/project-history.md).
 
@@ -43,6 +46,8 @@ update checks) fail. This project works out why and fixes all three with a singl
    shipped with an *Android-based* firmware. Current KANALI (2.x) does **not** offer screen
    management for those; it only offers to migrate the firmware, and that flash can't be done
    from Wine. Run `./tryx-kanali doctor` to see which firmware you have.
+   The safest way is TRYX's official one: a PC running Windows natively. Flashing firmware can
+   brick the cooler, so treat the VM route as a riskier fallback.
    ([FAQ](#kanali-opens-but-theres-no-screen--panorama-section),
    [how to run the update in a Windows VM on Linux](docs/firmware-update-windows-vm.md))
 2. **CPU/GPU temperatures come from Linux, not from KANALI's own sensor code.** KANALI's sensor
@@ -124,7 +129,8 @@ Tested with **TRYX Panorama 360 ARGB** (`PANO`, USB `391a:1011`, firmware **v2.0
 - ❌ CPU package power, per-core voltages (not available without root on Linux)
 - ✅ GIPHY downloads, TRYX online material library, app/firmware update checks (via the network fix)
 - ❌ Installing a firmware update: KANALI can see that one is available, but the update itself
-  has to run in Windows ([guide](docs/firmware-update-windows-vm.md))
+  has to run in Windows, ideally on a PC running Windows natively (see the
+  [FAQ](#how-do-i-do-that-firmware-update-if-i-only-run-linux))
 
 Other TRYX screen models (Panorama SE / WB, HOLO, ...) use the same middleware and very
 likely work the same way, but are **untested**.
@@ -176,11 +182,17 @@ KANALI 2.x treats that ID as "PanoRK" and only offers a **firmware migration
 shows up as `391a:xxxx` (e.g. `391a:1011 PANO`) and works with this project.
 
 ### How do I do that firmware update if I only run Linux?
-Any Windows PC works: install KANALI there, plug the cooler in, click **Update Now**.
-Without one, use a **Windows 11 VM** on Linux with the cooler passed through. This works,
-but has real pitfalls that can leave the cooler stuck mid-flash, so follow the guide exactly:
-**[docs/firmware-update-windows-vm.md](docs/firmware-update-windows-vm.md)**. It includes a
-script that builds the VM correctly.
+**The safest option is TRYX's official method:** borrow or use any PC running Windows
+natively, install KANALI there, plug the cooler in and click **Update Now**.
+
+> ⚠️ **Flashing firmware is risky.** An interrupted or failed flash can leave the cooler stuck
+> or bricked, and a VM adds ways for that to happen that a real Windows PC doesn't have. Use the
+> VM route only if a Windows PC really isn't an option, and at your own risk.
+
+If you can't get to a Windows PC, a **Windows 11 VM** on Linux with the cooler passed through
+worked for me after two failed (but recoverable) attempts. If you go this way, follow the guide
+exactly: **[docs/firmware-update-windows-vm.md](docs/firmware-update-windows-vm.md)**. It
+includes a script that builds the VM the way that finally worked.
 
 ### Can I run the firmware update from KANALI under Wine?
 **No, don't.** The flash uses Rockchip's low-level USB loader protocol and Windows drivers
@@ -261,7 +273,7 @@ Run `tryx-kanali doctor` first. It covers most problems. Then:
 | `... exists but you lack read/write access` | Log out and back in (the `uaccess` tag applies to the active session) |
 | `not registered with Wine` | `tryx-kanali register`, then restart KANALI |
 | winetricks seems stuck installing .NET | Make sure KANALI isn't running; winetricks waits for every Wine program to exit |
-| Cooler on old firmware | See the [firmware update guide](docs/firmware-update-windows-vm.md) |
+| Cooler on old firmware | Update it on a PC running Windows natively if you can (safest); otherwise see the [FAQ](#how-do-i-do-that-firmware-update-if-i-only-run-linux) |
 | Interface class is not printer (07) | Your model works differently: please open an issue with `doctor` output |
 | Temperatures show 0 | `tryx-kanali sensors status`; start KANALI via the menu / `tryx-kanali run` (that starts `tryx-sensord`) |
 
