@@ -117,7 +117,7 @@ Set `KANALI_PREFIX=/some/path` to use a different Wine prefix.
 
 ## What works
 
-Tested with **TRYX Panorama 360 ARGB** (`PANO`, USB `391a:1011`, firmware **v2.0.4**),
+Tested with **TRYX Panorama 360 ARGB** (`PANO`, USB `391a:1011`, screen firmware **v2.0.6** / app **v2.0.4**),
 **KANALI 2.6.0** (2026-10-08), **Wine 9.0**, **Pop!_OS 24.04**:
 
 - ✅ KANALI detects the cooler and shows the screen manager

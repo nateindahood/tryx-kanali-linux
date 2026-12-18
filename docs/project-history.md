@@ -58,6 +58,15 @@ same connection, with no Wine and no translation layer. It has been a much smoot
 reliable experience than anything I got from KANALI under Wine. I use it every day, and most of
 the time I forget it's even running in the background, because it just works and does what I
 needed it to do.
+
+frostframe also takes a different approach to firmware. KANALI checks for and offers new
+firmware as TRYX releases it, and newer versions of KANALI may expect newer firmware. frostframe
+is built and tested against one firmware (v2.0.6) and never asks you to update. Once your cooler
+is off the old Android firmware, frostframe shouldn't need you to touch the firmware again. I
+only plan to adapt frostframe to a newer firmware if there's a real reason to, such as a security
+vulnerability that TRYX fixes in a new release. That isn't a guarantee, though: frostframe can't
+stop the firmware from changing. If you update it through TRYX's software, or your cooler ships
+with a newer firmware, frostframe may not work with it until it's been adapted.
 **If you just want your cooler's screen working on Linux, use frostframe.**
 
 ## Why this repo is still here
