@@ -10,6 +10,18 @@
 > welcome. Because most of the code was written with AI, please keep that in mind when you
 > use it, review it, or report a problem.
 
+> ### 👉 For everyday use, I recommend [frostframe](https://github.com/nateindahood/frostframe) instead
+> **frostframe** is the native Linux app I built after this project (command line and GTK GUI).
+> It talks to the cooler directly over the same USB connection KANALI uses, with no Wine in
+> between, so it's cleaner and more reliable than running a Windows app through a translation
+> layer: uploads, live CPU/GPU readings, brightness, fan settings and more.
+>
+> This repo was my first attempt. I'm leaving it up for anyone who wants to check out running
+> KANALI itself under Wine. It has only been tested on Pop!_OS (GNOME); other desktops,
+> especially tiling ones like Hyprland, may have trouble with KANALI's window. Its
+> [firmware update guide](docs/firmware-update-windows-vm.md) is useful either way: a cooler on
+> the old firmware needs that one-time update in Windows before **either** project works.
+
 Run **TRYX KANALI**, the Windows-only control software for TRYX AIO coolers with built-in
 screens (e.g. the **Panorama 360** with its 6.5" AMOLED), on **Linux** with Wine, and let it
 actually reach the cooler. You can then manage the screen and upload custom animations from Linux.
@@ -20,12 +32,6 @@ update checks) fail. This project works out why and fixes all three with a singl
 
 > **Unofficial.** Not affiliated with or supported by TRYX. Use at your own risk, especially
 > anything involving firmware updates.
-
-> **Prefer no Wine at all?** [frostframe](https://github.com/nateindahood/frostframe) is a
-> native Linux command-line/GUI app that talks to the cooler screen directly: uploads, live
-> CPU/GPU readings, brightness and more. Use this project if you want KANALI's full interface.
-> Either way, a cooler still on the old firmware needs its one-time update done in Windows
-> first (see below).
 
 ---
 
